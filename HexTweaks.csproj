@@ -9,7 +9,7 @@
     <DebugType>none</DebugType>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <GameManaged>E:\SteamLibrary\steamapps\common\Risk of Rain 2\Risk of Rain 2_Data\Managed</GameManaged>
-    <Profile>$(APPDATA)\r2modmanPlus-local\RiskOfRain2\profiles\VP\BepInEx</Profile>
+    <Profile>$(APPDATA)\com.kesomannen.gale\riskofrain2\profiles\VP\BepInEx</Profile>
   </PropertyGroup>
 
   <ItemGroup>

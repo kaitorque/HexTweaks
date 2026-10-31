@@ -42,7 +42,7 @@ Colors are purely visual and client-side. Each hex's `Stone Color` and `Rune Col
 
 ## Building
 
-Requires the .NET SDK. Paths to the game and the r2modman profile are set in `HexTweaks.csproj` (`GameManaged` and `Profile`).
+Requires the .NET SDK. Paths to the game and the Gale mod profile are set in `HexTweaks.csproj` (`GameManaged` and `Profile`).
 
 ```powershell
 .\package.ps1
