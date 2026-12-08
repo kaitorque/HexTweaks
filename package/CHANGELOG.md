@@ -1,3 +1,8 @@
+## v1.0.6
+- Hex of Ossification debuff duration reduced from 5s to 3s (+2s per extra stack). Existing configs keep their current value.
+- Hex of Strife description now notes that boss damage dealt reduction is multiplicative.
+- Hex of Haunting description uses plural "Poltergeists" for the holder-only targeting note.
+
 ## v1.0.5
 - Fixed the plugin reporting version 1.0.3 in the BepInEx log. No gameplay changes.
 

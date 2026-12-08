@@ -20,7 +20,7 @@ namespace HexTweaks
     {
         public const string PluginGuid = "kaitorque.HexTweaks";
         public const string PluginName = "HexTweaks";
-        public const string PluginVersion = "1.0.5";
+        public const string PluginVersion = "1.0.6";
 
         private static readonly FieldInfo PatienceControllersField =
             typeof(OutOfTPRadiusManager).GetField("_teamIndextoFogDamageController", BindingFlags.NonPublic | BindingFlags.Static);
@@ -99,7 +99,7 @@ namespace HexTweaks
                 "Hex of Ossification no longer gives enemies barrier. Instead, after the holder kills an enemy, the holder deals less damage for a few seconds.");
             ossificationDamageReduction = Config.Bind("Hex of Ossification", "Damage Reduction", 0.3f,
                 "How much less damage the holder deals after a kill. 0.3 = 30% less.");
-            ossificationDuration = Config.Bind("Hex of Ossification", "Duration", 5f,
+            ossificationDuration = Config.Bind("Hex of Ossification", "Duration", 3f,
                 "Seconds the reduction lasts after a kill, with 1 stack.");
             ossificationDurationPerStack = Config.Bind("Hex of Ossification", "Duration Per Extra Stack", 2f,
                 "Extra seconds per additional stack.");
@@ -447,7 +447,7 @@ namespace HexTweaks
                     string strife = Pct(strifeDamagePerStack.Value);
                     string strifeDealt = Pct(strifeBossDamageDealtReductionPerStack.Value);
                     return $"You take <style=cDeath>{strife}</style> <style=cStack>(+{strife} per stack)</style> more damage from <style=cDeath>bosses</style>, " +
-                        $"and deal <style=cDeath>{strifeDealt}</style> <style=cStack>(+{strifeDealt} per stack)</style> less damage to them.";
+                        $"and deal <style=cDeath>{strifeDealt}</style> <style=cStack>(+{strifeDealt} per stack, multiplicative)</style> less damage to them.";
                 case "ITEM_BARRIERENEMIES_PICKUP" when ossificationEnabled.Value:
                     return "After killing an enemy, you <style=cDeath>deal less damage</style> for a short time.";
                 case "ITEM_BARRIERENEMIES_DESC" when ossificationEnabled.Value:
@@ -465,7 +465,7 @@ namespace HexTweaks
                 case "ITEM_HEXHAUNTING_PICKUP" when hauntingEnabled.Value:
                     return orig(self, token) + " They only hunt <style=cDeath>you</style>.";
                 case "ITEM_HEXHAUNTING_DESC" when hauntingEnabled.Value:
-                    return orig(self, token) + " The Poltergeist only targets <style=cDeath>you</style>.";
+                    return orig(self, token) + " Poltergeists only target <style=cDeath>you</style>.";
             }
             return orig(self, token);
         }
